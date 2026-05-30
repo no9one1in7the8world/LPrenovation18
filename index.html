@@ -111,4 +111,25 @@ footer{background:#000;color:#fff;text-align:center;padding:30px}
 </section>
 
 <footer>LP RÉNOVATION © 2026</footer>
+  <script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"></script>
+
+<script>
+emailjs.init("Dz5QNHk7zUyLBTESx");
+
+document.querySelector("form").addEventListener("submit", function(e) {
+    e.preventDefault();
+
+    emailjs.send("service_uyrwl2d", "template_50e2q9c", {
+        title: "Demande de devis LP RÉNOVATION",
+        email: document.querySelector('input[placeholder="Email"]').value,
+        from_name: document.querySelector('input[placeholder="Nom"]').value,
+        from_phone: document.querySelector('input[placeholder="Téléphone"]').value,
+        message: document.querySelector('textarea').value
+    }).then(function() {
+        alert("Votre demande a bien été envoyée !");
+    }).catch(function(error) {
+        alert("Erreur : " + JSON.stringify(error));
+    });
+});
+</script>
 </body></html>
